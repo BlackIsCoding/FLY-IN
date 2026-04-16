@@ -2,20 +2,26 @@ try:
     import pygame
     import cv2
 except Exception as e:
-    print("MISSING LIBRARY", e)
+    print("MISSING LIBRARY: ", e)
     exit()
 
 
 class Vedio():
-    def __init__(self, map_name: str):
+    def __init__(self, map_name: str) -> None:
+        """initialize a Vedio object
+
+        Args:
+            map_name (str): the map to execute it's visualization
+        """
         self.map_name = map_name
-        self.available_maps = ['linear_path', 'simple.fork', 'dead_end_trap',
+        self.available_maps = ['linear_path', 'simple_fork', 'dead_end_trap',
                                'basic_capacity', 'circular_loop',
                                'priority_puzzle']
         if self.map_name not in self.available_maps:
             raise ValueError("NO VISUALIZATION AVAILABLE FOR THIS MAP")
 
-    def play_visualization(self):
+    def play_visualization(self) -> None:
+        """plays the visualization"""
         pygame.init()
         cap = cv2.VideoCapture(self.map_name + '.mp4')
         width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
@@ -23,17 +29,15 @@ class Vedio():
         fps = cap.get(cv2.CAP_PROP_FPS)
 
         screen = pygame.display.set_mode((width, height))
-        clock  = pygame.time.Clock()
+        clock = pygame.time.Clock()
         pygame.mixer.init()
-        pygame.mixer.set_num_channels(2)  # allow 2 tracks at once
+        pygame.mixer.set_num_channels(2)
 
-        # Track 1
         track1 = pygame.mixer.Sound("muusic.mp3")
         track1.set_volume(0.2)
         channel1 = pygame.mixer.Channel(0)
         channel1.play(track1, loops=-1)
 
-        # Track 2
         track2 = pygame.mixer.Sound("keyboard.mp3")
         track2.set_volume(0.2)
         channel2 = pygame.mixer.Channel(1)

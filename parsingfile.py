@@ -2,13 +2,28 @@ from typing import Any
 
 
 class Parsing():
+    """Parser for reading and validating map configuration files."""
+
     def __init__(self) -> None:
+        """Initialize the Parsing class."""
         pass
 
     @staticmethod
     def metadata_parsing(metadata: str, line_nbr: int) -> dict:
+        """Parse metadata string into a dictionary.
+
+        Args:
+            metadata (str): Metadata string enclosed in brackets.
+            line_nbr (int): Line number in the source file.
+
+        Returns:
+            dict: Parsed metadata as key-value pairs.
+
+        Raises:
+            ValueError: If metadata format or values are invalid.
+        """
         meta_keys = ['color', 'zone', 'max_drones']
-        meta_config = {}
+        meta_config: dict[str, int | str | dict] = {}
         colors = ['red', 'blue', 'white', 'yellow', 'green', 'orange',
                   'black', 'brown', 'purple', 'cyan', 'gray']
         try:
@@ -54,6 +69,21 @@ class Parsing():
 
     def zones_handling(self, value: str, line_nbr: int,
                        key: str, names: list) -> dict:
+        """Parse and validate zone or hub definitions.
+
+        Args:
+            value (str): Raw value string from the file.
+            line_nbr (int): Line number in the source file.
+            key (str): Type of entry (e.g., hub, start_hub).
+            names (list): List of already used names.
+
+        Returns:
+            dict: Parsed zone data including coordinates and optional metadata.
+
+        Raises:
+            ValueError: If format or values are invalid.
+            ModuleNotFoundError: If metadata format is incorrect.
+        """
         try:
             if '#' in value:
                 value, _ = value.split(' #', 1)
@@ -109,6 +139,18 @@ class Parsing():
                         "y": int_y, "metadata": meta_config}
 
     def parsing(self, map: str) -> dict:
+        """Parse a map configuration file into a structured dictionary.
+
+        Args:
+            map (str): Path to the map file.
+
+        Returns:
+            dict: Parsed configuration including hubs, connections,
+                  and metadata.
+
+        Raises:
+            ValueError: If the file format or content is invalid.
+        """
         with open(map) as m:
             content = m.readlines()
             if not content:

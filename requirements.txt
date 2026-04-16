@@ -1,5 +1,5 @@
 flake8
 mypy
-dbg
 pygame
 opencv-python
+poetry
